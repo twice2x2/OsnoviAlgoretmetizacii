@@ -1,60 +1,76 @@
 #include <iostream>
 using namespace std;
 
-class Stack {
-    int a[50];
-    int t = -1;
+struct Node {
+    int number;
+    Node* next;
+};
+
+class Train {
+    Node* head = nullptr;
 
 public:
-    bool isEmpty() { return t == -1; }
-    bool isFull() { return t == 49; }
+    void add(int x) {
+        Node* p = new Node{x, nullptr};
 
-    void push(int x) {
-        if (isFull()) {
-            cout << "Стек переполнен\n";
+        if (!head) {
+            head = p;
             return;
         }
-        a[++t] = x;
+
+        Node* cur = head;
+        while (cur->next)
+            cur = cur->next;
+
+        cur->next = p;
     }
 
-    void pop() {
-        if (isEmpty()) {
-            cout << "Стек пуст\n";
+    void removeLast() {
+        if (!head) {
+            cout << "Поезд пуст\n";
             return;
         }
-        cout << "Удалено: " << a[t--] << '\n';
+
+        if (!head->next) {
+            delete head;
+            head = nullptr;
+            return;
+        }
+
+        Node* p = head;
+        while (p->next->next)
+            p = p->next;
+
+        delete p->next;
+        p->next = nullptr;
     }
 
-    void top() {
-        if (isEmpty()) {
-            cout << "Стек пуст\n";
-            return;
-        }
-        cout << "Вершина: " << a[t] << '\n';
+    int count() {
+        int n = 0;
+        for (Node* p = head; p; p = p->next)
+            n++;
+        return n;
+    }
+
+    void print() {
+        cout << "ЛОКОМОТИВ";
+        for (Node* p = head; p; p = p->next)
+            cout << " - Вагон " << p->number;
+        cout << " - конец\n";
     }
 };
 
 int main() {
-    Stack s;
+    Train t;
+    t.add(1);
+    t.add(2);
+    t.add(3);
 
-    s.push(10);
-    s.push(20);
-    s.top();
+    t.print();
+    cout << "Вагонов: " << t.count() << '\n';
 
-    cout << "Пустой: " << s.isEmpty() << '\n';
-    cout << "Полный: " << s.isFull() << '\n';
-
-    int x = 1;
-    while (!s.isFull())
-        s.push(x++);
-
-    cout << "Полный: " << s.isFull() << '\n';
-    s.push(100);
-
-    while (!s.isEmpty())
-        s.pop();
-
-    s.pop();
+    t.removeLast();
+    t.print();
 
     return 0;
 }

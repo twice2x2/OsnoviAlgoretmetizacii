@@ -1,41 +1,84 @@
 #include <iostream>
-#include <stack>
+#include <string>
 using namespace std;
 
-void sortStack(stack<int>& s) {
-    stack<int> temp;
+struct Node {
+    string name;
+    Node* prev;
+    Node* next;
+};
 
-    while (!s.empty()) {
-        int x = s.top();
-        s.pop();
+class Metro {
+    Node* head = nullptr;
+    Node* tail = nullptr;
 
-        while (!temp.empty() && temp.top() < x) {
-            s.push(temp.top());
-            temp.pop();
-        }
+    int indexOf(string name) {
+        int i = 0;
 
-        temp.push(x);
+        for (Node* p = head; p; p = p->next, i++)
+            if (p->name == name)
+                return i;
+
+        return -1;
     }
 
-    while (!temp.empty()) {
-        s.push(temp.top());
-        temp.pop();
+public:
+    void add(string name) {
+        Node* p = new Node{name, tail, nullptr};
+
+        if (tail)
+            tail->next = p;
+        else
+            head = p;
+
+        tail = p;
     }
-}
+
+    void remove(string name) {
+        Node* p = head;
+
+        while (p && p->name != name)
+            p = p->next;
+
+        if (!p) return;
+
+        if (p->prev)
+            p->prev->next = p->next;
+        else
+            head = p->next;
+
+        if (p->next)
+            p->next->prev = p->prev;
+        else
+            tail = p->prev;
+
+        delete p;
+    }
+
+    int distanceBetween(string a, string b) {
+        int i = indexOf(a);
+        int j = indexOf(b);
+
+        if (i == -1 || j == -1)
+            return -1;
+
+        return i > j ? i - j : j - i;
+    }
+};
 
 int main() {
-    stack<int> s;
+    Metro m;
 
-    s.push(2);
-    s.push(1);
-    s.push(3);
+    m.add("A");
+    m.add("B");
+    m.add("C");
+    m.add("D");
 
-    sortStack(s);
+    cout << m.distanceBetween("A", "D") << '\n';
 
-    while (!s.empty()) {
-        cout << s.top() << ' ';
-        s.pop();
-    }
+    m.remove("B");
+
+    cout << m.distanceBetween("A", "D");
 
     return 0;
 }
