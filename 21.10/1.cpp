@@ -1,76 +1,60 @@
 #include <iostream>
 using namespace std;
 
-struct Node {
-    int number;
-    Node* next;
-};
-
-class Train {
-    Node* head = nullptr;
+class Stack {
+    int a[50];
+    int t = -1;
 
 public:
-    void add(int x) {
-        Node* p = new Node{x, nullptr};
+    bool isEmpty() { return t == -1; }
+    bool isFull() { return t == 49; }
 
-        if (!head) {
-            head = p;
+    void push(int x) {
+        if (isFull()) {
+            cout << "Стек переполнен\n";
             return;
         }
-
-        Node* cur = head;
-        while (cur->next)
-            cur = cur->next;
-
-        cur->next = p;
+        a[++t] = x;
     }
 
-    void removeLast() {
-        if (!head) {
-            cout << "Поезд пуст\n";
+    void pop() {
+        if (isEmpty()) {
+            cout << "Стек пуст\n";
             return;
         }
+        cout << "Удалено: " << a[t--] << '\n';
+    }
 
-        if (!head->next) {
-            delete head;
-            head = nullptr;
+    void top() {
+        if (isEmpty()) {
+            cout << "Стек пуст\n";
             return;
         }
-
-        Node* p = head;
-        while (p->next->next)
-            p = p->next;
-
-        delete p->next;
-        p->next = nullptr;
-    }
-
-    int count() {
-        int n = 0;
-        for (Node* p = head; p; p = p->next)
-            n++;
-        return n;
-    }
-
-    void print() {
-        cout << "ЛОКОМОТИВ";
-        for (Node* p = head; p; p = p->next)
-            cout << " - Вагон " << p->number;
-        cout << " - конец\n";
+        cout << "Вершина: " << a[t] << '\n';
     }
 };
 
 int main() {
-    Train t;
-    t.add(1);
-    t.add(2);
-    t.add(3);
+    Stack s;
 
-    t.print();
-    cout << "Вагонов: " << t.count() << '\n';
+    s.push(10);
+    s.push(20);
+    s.top();
 
-    t.removeLast();
-    t.print();
+    cout << "Пустой: " << s.isEmpty() << '\n';
+    cout << "Полный: " << s.isFull() << '\n';
+
+    int x = 1;
+    while (!s.isFull())
+        s.push(x++);
+
+    cout << "Полный: " << s.isFull() << '\n';
+    s.push(100);
+
+    while (!s.isEmpty())
+        s.pop();
+
+    s.pop();
 
     return 0;
 }

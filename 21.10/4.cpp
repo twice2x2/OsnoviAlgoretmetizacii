@@ -1,63 +1,23 @@
 #include <iostream>
+#include <stack>
 using namespace std;
 
-struct Node {
-    int value;
-    Node* next;
-};
-
-Node* reverse(Node* head) {
-    Node* prev = nullptr;
-
-    while (head) {
-        Node* next = head->next;
-        head->next = prev;
-        prev = head;
-        head = next;
-    }
-
-    return prev;
-}
-
-bool isPalindrome(Node* head) {
-    Node* slow = head;
-    Node* fast = head;
-
-    while (fast && fast->next) {
-        slow = slow->next;
-        fast = fast->next->next;
-    }
-
-    if (fast)
-        slow = slow->next;
-
-    Node* second = reverse(slow);
-    Node* p = head;
-    Node* q = second;
-    bool result = true;
-
-    while (q) {
-        if (p->value != q->value) {
-            result = false;
-            break;
-        }
-
-        p = p->next;
-        q = q->next;
-    }
-
-    reverse(second);
-    return result;
-}
-
 int main() {
-    Node* head = new Node{1,
-        new Node{2,
-        new Node{3,
-        new Node{2,
-        new Node{1, nullptr}}}}};
+    int a[] = {1, 2, 3, 4, 5};
+    int n = sizeof(a) / sizeof(a[0]);
 
-    cout << (isPalindrome(head) ? "Да" : "Нет");
+    stack<int> s;
+
+    for (int i = 0; i < n; i++)
+        s.push(a[i]);
+
+    for (int i = 0; i < n; i++) {
+        a[i] = s.top();
+        s.pop();
+    }
+
+    for (int i = 0; i < n; i++)
+        cout << a[i] << ' ';
 
     return 0;
 }
